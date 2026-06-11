@@ -17,6 +17,7 @@ func RequestBodyLogger() gin.HandlerFunc {
 				c.AbortWithError(http.StatusInternalServerError, err)
 				return
 			}
+			c.Request.Body.Close()
 
 			c.Request.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
 
